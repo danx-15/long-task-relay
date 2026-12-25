@@ -18,7 +18,7 @@ jobs:
           - {os: ubuntu-24.04, python: "3.9"}  # the last one with a build of 3.9
           - {os: windows-latest, python: "3.13"}
           - {os: windows-latest, python: "3.9"}
-          - {os: macos-latest, python: "3.13"}
+          - {os: macos-15-intel, python: "3.13"}  # arm64 machines are often not available
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
