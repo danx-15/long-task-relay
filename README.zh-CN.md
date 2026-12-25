@@ -89,6 +89,11 @@
 
 这套脚本的前身在 Windows 的 VS Code 扩展里天天用过。现在这一版是重写的，还很新：有自动测试；钩子在 Windows 上用 Claude Code 2.1.357 的真实会话试过，包括提醒、提醒被忽略、压缩、压缩后读文件、不肯读文件这几种情况。macOS 和 Linux 目前只跑自动测试，每次改动都在三个系统上跑一遍。“额度恢复后自动继续”还没碰过真的额度上限。用出问题欢迎告诉我。
 
+## 贡献者
+
+- [danx-15](https://github.com/danx-15)
+- [Claude Code](https://claude.com/claude-code)（[@claude](https://github.com/claude)）
+
 ## 开发
 
 ```text

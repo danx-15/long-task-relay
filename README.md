@@ -89,6 +89,11 @@ All of this is optional, and off until you ask for it.
 
 An earlier form of these scripts was in daily use on Windows, in the VS Code extension. This version is a rewrite and new. It has an automated test suite, and the hooks were tried in real sessions of Claude Code 2.1.357 on Windows: reminder, ignored reminder, compaction, reading afterwards, refusal to read. macOS and Linux: so far only the test suite, which runs on all three systems for every change. Not tried yet: automatic resume against a real limit. Reports are welcome.
 
+## Contributors
+
+- [danx-15](https://github.com/danx-15)
+- [Claude Code](https://claude.com/claude-code) ([@claude](https://github.com/claude))
+
 ## Development
 
 ```text
