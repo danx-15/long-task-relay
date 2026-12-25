@@ -1,0 +1,14 @@
+{
+  "name": "long-task-relay",
+  "description": "One plugin: long-task-relay",
+  "owner": {
+    "name": "long-task-relay contributors"
+  },
+  "plugins": [
+    {
+      "name": "long-task-relay",
+      "source": "./",
+      "description": "Keeps long Claude Code tasks on course across context compactions."
+    }
+  ]
+}

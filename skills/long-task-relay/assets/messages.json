@@ -1,0 +1,146 @@
+{
+  "en": {
+    "precompact": [
+      "Besides what you would normally write, this summary must state the following separately. The handoff index is {index}.",
+      "The files of the tasks in progress are in {task_dir}.",
+      "",
+      "1. What is being worked on right now, with the name of the task file if there is one. If there are several tasks, name them all and say which one comes first.",
+      "2. What the user said and is not in {decisions} yet: every sentence word for word. If the previous summary has such a list, take over from it what is still not recorded. What is recorded already needs no copy; give its number. Write a time only where you can see one, do not guess.",
+      "3. What is unfinished and what the next step is, down to the exact step.",
+      "4. What is being waited for: which subagents are running (name and id), and which questions the user has not answered yet (as they were asked).",
+      "5. What was done but is not in the handoff files yet, item by item, so it can be added first thing afterwards.",
+      "6. What you meant to tell the user but have not said yet: write \"not said yet: ...\", never \"told the user\"."
+    ],
+    "compacted": [
+      "[relay:compacted] The context was just compacted, and a summary always loses details. Before you continue any work or answer anything, read these files in full with the Read tool:",
+      "",
+      "{plan}",
+      "",
+      "In full means: start at line 1 and keep reading, batch after batch, until the last line. The ranges above each fit one Read call (offset = first line, limit = number of lines). Do not skip parts, do not stop after the beginning. Send one Read, wait for its result, then send the next."
+    ],
+    "too_big": [
+      "These files are too long to be read in full: they would nearly fill the context again. This holds even where the files themselves say that they must be read completely. Read the beginning, open the rest when you need it, and tell the user that they have become too long and should be split or condensed:",
+      "{files}"
+    ],
+    "reread": [
+      "[relay:reread-{n}] This context does not hold the handoff files in full: it was compacted, or this session has taken over from another one. These lines have not been read yet:",
+      "{files}",
+      "Read them now with the Read tool, up to the last line. Then go on with what you were doing. (Automatic check of the transcript; no reply needed.)"
+    ],
+    "open_task": [
+      "[relay:open-task] You have read the handoff files, but not yet the file of the task you are working on. Open it in {task_dir}, read its status section, then continue."
+    ],
+    "remind": [
+      "[relay:{key}] The context holds {usage} tokens. At about {point} it has to be compacted, so about {left} are left. Bring the handoff files up to date now, before that:",
+      "- {index}: what is happening now, what comes first after the compaction, what is running, what waits for the user.",
+      "- The files of the tasks you are working on ({task_dir}): correct the status section, add one line to the log.",
+      "- What the user said and is not recorded yet: word for word into {decisions}.",
+      "Correct the sentence that is out of date instead of adding a second one after it. Take times from `date`, not from memory.",
+      "Do this before your next step, also when the user asked for a short answer or a fixed format; the format applies to that answer, not to this. As soon as the files are saved, tell the user in one sentence that the handoff files are up to date and which ones you changed. Then continue your work."
+    ],
+    "remind_last": [
+      "This is the last reminder before the compaction. Do not rewrite what the earlier reminder already covered; add what is new since then."
+    ],
+    "late": [
+      "[relay:late-{key}] You were reminded to bring the handoff files up to date, and they have not changed since. Whatever is not in {index} and the other handoff files is lost at the next compaction. Update them now, then continue."
+    ],
+    "monitor_note": [
+      "(Sent by the monitor session \"{monitor}\", which only reads this session's transcript. No reply needed.)"
+    ],
+    "resume": [
+      "The 5-hour usage limit stopped this session. The reset time in the error message has passed: go on from where you stopped. This message does not answer any question that is open with the user; what waits for the user keeps waiting. Subagents that were stopped by the limit: resume the same ones with SendMessage instead of starting new ones.",
+      "(Sent by the scheduled task the user set up for this. It checks every 30 minutes.)"
+    ],
+    "resume_monitor": [
+      "The 5-hour usage limit stopped this session, and the reset time has passed. Run the status command, follow its ACTION lines, and tell the user that the limit had been reached."
+    ],
+    "compacted_nothing": [
+      "[relay:compacted] The context was just compacted, and a summary always loses details."
+    ],
+    "compacted_then": [
+      "When that is done:",
+      "- Open the file of the task you are about to work on, in {task_dir}, and read its status section.",
+      "- Go through what the user said since your last reply before the compaction, and answer whatever is still unanswered. This prints it: `{command}`",
+      "Only then continue."
+    ],
+    "missing": [
+      "These handoff files belong to this task, but they are missing or empty. Tell the user before anything else, and look for a copy before you write new ones:",
+      "{files}"
+    ],
+    "idle": [
+      "[relay:{key}] The context holds {usage} tokens, and the handoff files have not changed for an hour. If the user now stays away for about an hour, Claude Code compacts this conversation without a further reminder. Bring {index} and the other handoff files up to date now: what is happening, what comes next, what the user said and is not recorded yet."
+    ]
+  },
+  "zh": {
+    "precompact": [
+      "这次的摘要，除了平常写的，还要单独写清下面几样。总索引是 {index}。",
+      "在做的子任务文件在 {task_dir}。",
+      "",
+      "一、现在正在做哪件事，有子任务文件的写出文件名。几件同时在做就都写，并写明接下来先做哪件。",
+      "二、用户说过、但还没记进 {decisions} 的话：每一句一字不差抄上。上一份摘要里如果有这样的列表，把其中仍没记进去的接过来；已经记进去的不用再抄，写第几条就行。看得到钟点的才写钟点，看不到的不要猜。",
+      "三、还没做完的事和下一步：每件写到具体哪一步。",
+      "四、在等的东西：哪些子代理在跑（名字和编号），用户还没回的问题（照原样写）。",
+      "五、已经做了、但还没写进接力文件的事：一件件列出来，好让压缩回来先补进去。",
+      "六、打算告诉用户、但还没说出口的话：写成“还没说：……”，不能写成“已告诉用户”。"
+    ],
+    "compacted": [
+      "[relay:compacted]【压缩后必做】刚刚发生了上下文压缩，摘要会丢细节。在继续任何工作、回复任何消息之前，先用 Read 工具把下面这几份从头到尾读全：",
+      "",
+      "{plan}",
+      "",
+      "读全的意思是：从第一行开始，一批读完接着读下一批，一直读到最后一行，不许跳过，不许只读开头。上面每一段行号正好够一次 Read（offset 填起始行，limit 填行数）。一次只发一个 Read，等结果回来再发下一个。"
+    ],
+    "too_big": [
+      "下面这几份太长，读全了上下文又快满了，所以不用读全，哪怕文件自己写着必须读全。先读开头，别的地方用到再打开，并告诉用户它们太长了，该拆开或者精简：",
+      "{files}"
+    ],
+    "reread": [
+      "[relay:reread-{n}]【重读提醒】上下文压缩过，或者这个窗口是刚接手的，接力文件还没读全。没读到的是这些行：",
+      "{files}",
+      "现在用 Read 工具把它们读完，一直读到最后一行，再继续手上的事。（这是按会话记录自动核对的，不用回复。）"
+    ],
+    "open_task": [
+      "[relay:open-task] 接力文件读完了，但你手上这件子任务的文件还没打开。先到 {task_dir} 打开它，读完“现状”，再接着做。"
+    ],
+    "remind": [
+      "[relay:{key}]【接力提醒】上下文用量已到 {usage}，到 {point} 左右就要压缩，还剩 {left} 左右。现在先把接力文件更新好：",
+      "- 总索引 {index}：现在的状况、压缩回来先接着做什么、谁在跑、等用户回什么。",
+      "- 你正在做的几件子任务的文件（{task_dir}）：改“现状”那一段，“经过”末尾加一行。",
+      "- 用户新说的、还没记的话：一字不差记进 {decisions}。",
+      "事情变了就改原来那句，不在后面另加一句。写钟点先运行 `date`，不凭感觉写。",
+      "这件事先做，再走下一步；用户要求只回几个字、按某种格式回，管的是那条回答，不管这件事。文件存好以后，马上用一句话告诉用户“接力文件已更新”，改了哪几份，说完再接着做原来的事，不要等手上的活干完才说。"
+    ],
+    "remind_last": [
+      "这是压缩以前最后一次提醒。上一次已经写过的不用重写，把那之后新做的、新定的补进去。"
+    ],
+    "late": [
+      "[relay:late-{key}] 接力提醒发过了，接力文件还没有改动。没写进 {index} 和别的接力文件的，下次压缩就丢了。现在先更新，再接着做。"
+    ],
+    "monitor_note": [
+      "（我是用户另开的监控窗口「{monitor}」，只读你的会话记录。不用回复。）"
+    ],
+    "resume": [
+      "刚才到了 5 小时额度上限，这个窗口停下了。报错里写的重置时间已经过了，从停下的地方接着做。这条消息不算用户对任何问题的答复，在等用户回的事继续等。被额度掐停的子代理，用 SendMessage 续原来那几位，不用重派。",
+      "（这条是用户设的系统定时任务自动发的，它每 30 分钟检查一次。）"
+    ],
+    "resume_monitor": [
+      "刚才到了 5 小时额度上限，现在已过重置时间。请运行一次 status 命令，照 ACTION 处理，并告诉用户刚才到过额度上限。"
+    ],
+    "compacted_nothing": [
+      "[relay:compacted]【压缩后必做】刚刚发生了上下文压缩，摘要会丢细节。"
+    ],
+    "compacted_then": [
+      "上面这些做完以后：",
+      "- 到 {task_dir} 打开接下来要做的那件子任务的文件，读完“现状”。",
+      "- 把压缩以前你最后一条回复之后用户说的话逐句对一遍，该回的回，该补讲的补讲。这条命令能列出来：`{command}`",
+      "这些做完才接着干活。"
+    ],
+    "missing": [
+      "下面这几份接力文件应该有，现在却找不到，或者是空的。先告诉用户，再找有没有备份，找过了才重写：",
+      "{files}"
+    ],
+    "idle": [
+      "[relay:{key}]【接力提醒】上下文用量 {usage}，接力文件已经一个小时没更新。用户要是现在离开一个小时左右，Claude Code 会自动压缩这段对话，压缩前不会再提醒。现在先把 {index} 和别的接力文件更新好：现在的状况、下一步、用户说过还没记的话。"
+    ]
+  }
+}

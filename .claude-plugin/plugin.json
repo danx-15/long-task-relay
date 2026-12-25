@@ -1,0 +1,19 @@
+{
+  "name": "long-task-relay",
+  "version": "0.1.0",
+  "description": "Keeps long Claude Code tasks on course across context compactions: handoff files, hooks that make sure they are written and read in full, and an optional monitor session.",
+  "author": {
+    "name": "danx-15"
+  },
+  "repository": "https://github.com/danx-15/long-task-relay",
+  "license": "MIT",
+  "keywords": [
+    "compaction",
+    "handoff",
+    "context",
+    "memory",
+    "long-running",
+    "hooks",
+    "subagents"
+  ]
+}

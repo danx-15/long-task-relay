@@ -1,0 +1,23 @@
+name: Something does not work
+description: A hook, a check or a command behaves differently than described
+body:
+  - type: markdown
+    attributes:
+      value: Logs, handoff files and transcripts contain private text. Please remove it, and also names, paths and keys, before you paste anything.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Claude Code, Python, operating system, long-task-relay
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Output of `relay.py status`, and the last lines of `.claude/long-task-relay/logs/relay.log`
